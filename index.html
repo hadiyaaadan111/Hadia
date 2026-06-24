@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo List App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+}
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2196f3;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+li{
+    background:#f5f5f5;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:gray;
+}
+.date{
+    text-align:center;
+    margin-bottom:15px;
+    color:#666;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>My Todo List</h1>
+
+<div class="date" id="date"></div>
+
+<div class="input-box">
+<input type="text" id="task" placeholder="Enter task...">
+<button onclick="addTask()">Add</button>
+</div>
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+document.getElementById("date").innerHTML =
+new Date().toLocaleString();
+
+function addTask(){
+
+let taskInput = document.getElementById("task");
+
+if(taskInput.value.trim()===""){
+    alert("Enter a task");
+    return;
+}
+let li = document.createElement("li");
+
+li.innerHTML = `
+<span onclick="completeTask(this)">
+${taskInput.value}
+</span>
+
+<div>
+<button onclick="deleteTask(this)">Delete</button>
+</div>
+`;
+
+document.getElementById("taskList").appendChild(li);
+
+taskInput.value="";
+}
+
+function completeTask(element){
+element.classList.toggle("completed");
+}
+function deleteTask(button){
+button.parentElement.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
